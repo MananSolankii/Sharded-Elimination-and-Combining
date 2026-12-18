@@ -118,17 +118,6 @@ The benchmark prefills 1,000 values, starts workers together, and prints elapsed
 
 For meaningful comparisons, use an otherwise idle machine, repeat each configuration at least five times, and record CPU, OS, compiler, flags, thread/aggregator counts, and individual results. The mutex stack is a simple vector-based baseline, not the paper's suite of competitors. No claim of outperforming those competitors is made.
 
-## Differences from the paper's artifact
-
-| Aspect | This repository | Paper's reported setup |
-| --- | --- | --- |
-| Reclamation | Small standalone epoch domain | DEBRA |
-| Allocation | Standard `new` / `delete` | mimalloc |
-| C++ / memory ordering | C++17; sequentially consistent atomics | C++14 benchmark build; artifact-specific choices |
-| Benchmark | Fixed operation count; mutex baseline | Timed experiments and multiple concurrent-stack competitors |
-| Purpose | Understand, modify, and test SEC | Evaluate the paper's implementation |
-
-Epoch collection scans the fixed thread slots periodically. A stalled reader can delay reclamation, and a stalled freezer/combiner/publisher can block operations. These limitations and the reasoning behind object lifetime protection are documented in [MEMORY_RECLAMATION.md](docs/MEMORY_RECLAMATION.md). Performance and memory use need evaluation for the intended workload.
 
 ## Repository contents
 
